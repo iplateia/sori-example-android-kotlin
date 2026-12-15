@@ -1,23 +1,24 @@
 # SORI Example
 
-This is a sample source code of how to implement SORI SDK in your project in Kotlin.
-You can get inspired by this example to build your own audio recognition service.
-Please note that this is a sample code and not a production-ready code. Only for educational purposes.
-
+This Kotlin example uses [SORI Android SDK 5.4.1](app/build.gradle) for audio recognition.
+It is intended for local evaluation and educational use only.
 
 ## How to build
 
 Request your application id and secret key from [SORI Console Site](https://console.soriapi.com/account/application/).
-Then, put your `SORI_APP_ID` and `SORI_SECRET_KEY` in local.properties file.
-Please start with rename `local.properties.dist` to `local.properties` and put your information in it.
+Copy `local.properties.dist` to `local.properties` in the project root if the file
+does not already exist. Set both values in `local.properties`.
 
 ```properties
 SORI_APP_ID="YOUR_APP_ID_HERE"
 SORI_SECRET_KEY="YOUR_SECRET_KEY_HERE"
 ```
 
-This will hydrate the `SORI_APP_ID` and `SORI_SECRET_KEY` variables into the resource strings at build time.
-So, you can account for them in your code as follows:
+Run `./gradlew assembleDebug` from the project root to build
+`app/build/outputs/apk/debug/app-debug.apk`.
+
+Gradle makes the credentials available as string resources at build time.
+The example reads them when initializing the recognizer.
 
 ```kotlin
 sori = SORIAudioRecognizer(
