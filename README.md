@@ -1,6 +1,6 @@
 # SORI Example
 
-This Kotlin example uses [SORI Android SDK 5.4.1](app/build.gradle) for audio recognition.
+This Kotlin example uses [SORI Android SDK 5.4.3](app/build.gradle) for audio recognition.
 It is intended for local evaluation and educational use only.
 
 ## How to build
